@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PDA Constructor & Simulator (Web)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="titles">
+          <div class="title">PDA Constructor & Simulator</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="btn secondary">
+          <input id="fileInput" type="file" accept=".json,application/json" />
+          Open JSON…
+        </label>
+        <button id="btnSave" class="btn secondary" type="button">Save JSON…</button>
+        <div class="sep"></div>
+        <button id="btnValidate" class="btn" type="button">Validate</button>
+        <button id="btnPretty" class="btn secondary" type="button">Pretty</button>
+        <div class="sep"></div>
+        <button id="btnSim" class="btn" type="button">Simulate</button>
+        <button id="btnCfg" class="btn" type="button">PDA → CFG</button>
+        <div class="sep"></div>
+        <div class="dropdown">
+          <button id="btnExamples" class="btn secondary" type="button">Examples ▾</button>
+          <div class="menu" role="menu" aria-label="Examples">
+            <button class="menu-item" type="button" data-example="../examples/anbn.json">a^n b^n</button>
+            <button class="menu-item" type="button" data-example="../examples/parentheses.json">Balanced parentheses</button>
+            <button class="menu-item" type="button" data-example="../examples/palindrome_wwr.json">Palindrome (w w^R)</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <nav class="tabs" role="tablist" aria-label="Main tabs">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="def">Definition</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="sim">Simulate</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="cfg">PDA → CFG</button>
+      </nav>
+
+      <section class="panel active" id="tab-def" role="tabpanel">
+        <div class="split">
+          <div class="pane">
+            <div class="pane-head">
+              <div class="pane-title">PDA definition (JSON)</div>
+              <div id="dirtyFlag" class="muted"></div>
+            </div>
+            <textarea id="defJson" class="editor" spellcheck="false"></textarea>
+          </div>
+          <div class="pane side">
+            <div class="pane-title">Validation / errors</div>
+            <pre id="validation" class="card"></pre>
+            <div class="pane-title">Quick actions</div>
+            <div class="stack">
+              <button id="qaValidate" class="btn full" type="button">Validate</button>
+              <button id="qaSim" class="btn secondary full" type="button">Simulate</button>
+              <button id="qaCfg" class="btn secondary full" type="button">Generate CFG</button>
+            </div>
+            <div class="pane-title">PDA summary</div>
+            <pre id="summary" class="card"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="tab-sim" role="tabpanel">
+        <div class="controls">
+          <label class="field">
+            <span>Input w</span>
+            <input id="inputW" type="text" placeholder="e.g. aabb" />
+          </label>
+          <label class="field small">
+            <span>Max steps</span>
+            <input id="maxSteps" type="number" min="1" step="1" value="200000" />
+          </label>
+          <label class="field small">
+            <span>Max stack</span>
+            <input id="maxStack" type="number" min="1" step="1" value="200" />
+          </label>
+          <button id="btnRunSim" class="btn" type="button">Run</button>
+          <button id="btnClearTrace" class="btn secondary" type="button">Clear</button>
+        </div>
+
+        <div class="split">
+          <div class="pane">
+            <div class="pane-title">Computation trace (accepting path)</div>
+            <div class="table-wrap">
+              <table class="table" id="traceTable">
+                <thead>
+                  <tr>
+                    <th class="col-step">#</th>
+                    <th>Transition</th>
+                    <th class="col-state">State</th>
+                    <th>Remaining input</th>
+                    <th>Stack</th>
+                  </tr>
+                </thead>
+                <tbody id="traceBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="pane side">
+            <div class="pane-title">Selected step</div>
+            <pre id="stepDetail" class="card"></pre>
+            <div class="pane-title">Run result</div>
+            <pre id="simResult" class="card"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="tab-cfg" role="tabpanel">
+        <div class="controls">
+          <button id="btnGenCfg" class="btn" type="button">Generate CFG</button>
+          <button id="btnCopyCfg" class="btn secondary" type="button">Copy</button>
+          <button id="btnClearCfg" class="btn secondary" type="button">Clear</button>
+        </div>
+        <div class="pane">
+          <div class="pane-title">Generated CFG productions</div>
+          <textarea id="cfgOut" class="editor" spellcheck="false"></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div id="status">Ready.</div>
+      <div class="hint">Shortcuts: Ctrl+O open, Ctrl+S save, Ctrl+Enter validate</div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
+

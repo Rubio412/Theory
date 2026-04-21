@@ -1,0 +1,141 @@
+{
+  "accept_states": [
+    "q_accept"
+  ],
+  "acceptance": {
+    "accept_by_final_state": true,
+    "require_empty_input": true,
+    "require_empty_stack": false
+  },
+  "input_alphabet": [
+    "a",
+    "b"
+  ],
+  "stack_alphabet": [
+    "A",
+    "B",
+    "Z"
+  ],
+  "start_stack_symbol": "Z",
+  "start_state": "q_push",
+  "states": [
+    "q_match",
+    "q_push",
+    "q_accept"
+  ],
+  "transitions": [
+    {
+      "from": "q_push",
+      "input": "a",
+      "pop": "Z",
+      "push": [
+        "Z",
+        "A"
+      ],
+      "to": "q_push"
+    },
+    {
+      "from": "q_push",
+      "input": "b",
+      "pop": "Z",
+      "push": [
+        "Z",
+        "B"
+      ],
+      "to": "q_push"
+    },
+    {
+      "from": "q_push",
+      "input": "a",
+      "pop": "A",
+      "push": [
+        "A",
+        "A"
+      ],
+      "to": "q_push"
+    },
+    {
+      "from": "q_push",
+      "input": "b",
+      "pop": "A",
+      "push": [
+        "A",
+        "B"
+      ],
+      "to": "q_push"
+    },
+    {
+      "from": "q_push",
+      "input": "a",
+      "pop": "B",
+      "push": [
+        "B",
+        "A"
+      ],
+      "to": "q_push"
+    },
+    {
+      "from": "q_push",
+      "input": "b",
+      "pop": "B",
+      "push": [
+        "B",
+        "B"
+      ],
+      "to": "q_push"
+    },
+
+    {
+      "from": "q_push",
+      "input": "",
+      "pop": "Z",
+      "push": [
+        "Z"
+      ],
+      "to": "q_match"
+    },
+    {
+      "from": "q_push",
+      "input": "",
+      "pop": "A",
+      "push": [
+        "A"
+      ],
+      "to": "q_match"
+    },
+    {
+      "from": "q_push",
+      "input": "",
+      "pop": "B",
+      "push": [
+        "B"
+      ],
+      "to": "q_match"
+    },
+
+    {
+      "from": "q_match",
+      "input": "a",
+      "pop": "A",
+      "push": [],
+      "to": "q_match"
+    },
+    {
+      "from": "q_match",
+      "input": "b",
+      "pop": "B",
+      "push": [],
+      "to": "q_match"
+    },
+    {
+      "from": "q_match",
+      "input": "",
+      "pop": "Z",
+      "push": [
+        "Z"
+      ],
+      "to": "q_accept"
+    }
+  ]
+}
+

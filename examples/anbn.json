@@ -1,0 +1,73 @@
+{
+  "accept_states": [
+    "q_accept"
+  ],
+  "acceptance": {
+    "accept_by_final_state": true,
+    "require_empty_input": true,
+    "require_empty_stack": false
+  },
+  "input_alphabet": [
+    "a",
+    "b"
+  ],
+  "stack_alphabet": [
+    "A",
+    "Z"
+  ],
+  "start_stack_symbol": "Z",
+  "start_state": "q0",
+  "states": [
+    "q0",
+    "q1",
+    "q_accept"
+  ],
+  "transitions": [
+    {
+      "from": "q0",
+      "input": "a",
+      "pop": "Z",
+      "push": [
+        "Z",
+        "A"
+      ],
+      "to": "q0"
+    },
+    {
+      "from": "q0",
+      "input": "a",
+      "pop": "A",
+      "push": [
+        "A",
+        "A"
+      ],
+      "to": "q0"
+    },
+    {
+      "from": "q0",
+      "input": "",
+      "pop": "Z",
+      "push": [
+        "Z"
+      ],
+      "to": "q1"
+    },
+    {
+      "from": "q1",
+      "input": "b",
+      "pop": "A",
+      "push": [],
+      "to": "q1"
+    },
+    {
+      "from": "q1",
+      "input": "",
+      "pop": "Z",
+      "push": [
+        "Z"
+      ],
+      "to": "q_accept"
+    }
+  ]
+}
+
